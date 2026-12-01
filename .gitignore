@@ -1,0 +1,15 @@
+# This repository contains the public project presentation only.
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*
+!.env.example
+*.pptx
+*.zip
+data/
+src/
+scripts/
+outputs/
+paper/
+tmp/

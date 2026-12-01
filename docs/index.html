@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1a21">
+  <meta name="description" content="OMDV examines open public-transport data visibility across 11,422 urban centres through catalogue discovery, static GTFS coordinates and one-time realtime observations.">
+  <meta property="og:title" content="OMDV · Open public-transport data visibility">
+  <meta property="og:description" content="11,422 urban centres. Three layers of evidence. A global audit of discoverable, locatable and machine-readable transport data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://scholarhaozheng.github.io/OMDV/">
+  <title>OMDV · Open public-transport data visibility</title>
+  <link rel="canonical" href="https://scholarhaozheng.github.io/OMDV/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to research</a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="OMDV home"><span class="brand-symbol" aria-hidden="true"></span>OMDV<span class="brand-slash">/</span></a>
+  <nav id="site-nav" aria-label="Main navigation">
+    <a href="#overview">Overview</a><a href="#evidence">Evidence</a><a href="#method">Method</a><a href="#spatial">Spatial views</a><a href="#scope">Scope</a>
+    <a class="nav-repo" href="https://github.com/scholarhaozheng/OMDV">GitHub repository</a>
+  </nav>
+  <button class="menu-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false" type="button"><span></span><span></span></button>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+</header>
+<main>
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <p class="eyebrow"><span></span> OPEN MOBILITY DATA VISIBILITY <b>RESEARCH PROJECT</b></p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>How visible is<br><em>public-transport<br>data?</em></h1>
+          <p class="hero-deck">A global audit of what we can discover, locate and read across <strong>11,422 urban centres.</strong></p>
+          <div class="hero-actions"><a class="button button-lime" href="#evidence">Explore the evidence</a><a class="button button-outline" href="https://github.com/scholarhaozheng/OMDV">View project</a></div>
+          <div class="hero-author"><a href="https://github.com/scholarhaozheng">Hao Zheng</a><span>Research snapshot · July 2026</span></div>
+        </div>
+        <figure class="hero-atlas">
+          <div class="atlas-heading"><span>ONE GLOBAL FRAME</span><strong>11,422 <small>urban centres</small></strong></div>
+          <a class="map-link" href="assets/hero-world.svg" target="_blank" rel="noopener" aria-label="Open the full-size global city map"><img src="assets/hero-world.svg" width="1000" height="570" alt="Global GHSL urban-centre frame with cities supported by parsed static GTFS content highlighted" fetchpriority="high"></a>
+          <figcaption>Each point represents an urban centre. <a href="assets/hero-world.svg" target="_blank" rel="noopener">View full-size map</a></figcaption>
+          <div class="atlas-foot">GHSL urban centres · Downloaded-file scope<br>City visibility does not measure transport service coverage.</div>
+        </figure>
+      </div>
+      <div class="hero-foot"><span>OPEN PUBLIC-TRANSPORT DATA VISIBILITY ACROSS GLOBAL URBAN CENTRES</span><a href="#overview">About the research</a></div>
+    </div>
+  </section>
+
+  <div class="stat-band container" aria-label="Main study results under the downloaded-file scope">
+    <div><span class="stat-label">CATALOGUE DISCOVERY</span><strong>439</strong><p>cities with exact identity evidence</p></div>
+    <div><span class="stat-label">STATIC GTFS CONTENT</span><strong>2,883</strong><p>cities with inside-polygon stops</p></div>
+    <div><span class="stat-label">REALTIME INTERFACES</span><strong>433</strong><p>cities with a parsed linked endpoint</p></div>
+  </div>
+
+  <section class="section container" id="overview">
+    <p class="section-label">THE RESEARCH QUESTION</p>
+    <div class="section-heading"><h2>Public data becomes useful<br><em>when it can be found.</em></h2><p>A transport feed may exist online yet remain difficult to connect to a city. A catalogue entry, a usable file and a readable realtime interface each provide a different kind of evidence.</p></div>
+    <div class="overview-copy"><p>OMDV examines these distinctions on a fixed set of 11,422 urban centres from the Global Human Settlement Layer (GHSL). Keeping the city frame constant makes the results comparable across sources and matching rules.</p><p>The study follows public catalogue records into static GTFS files, locates their stop coordinates and checks linked GTFS-Realtime interfaces. The result is a layered account of <strong>data visibility</strong>, with the meaning of each observation kept explicit.</p></div>
+    <div class="principle"><span>THE CENTRAL DISTINCTION</span><p>Finding a city name. Locating a stop. Parsing an interface.<br><strong>Three observations, three different claims.</strong></p></div>
+  </section>
+
+  <section class="evidence-section" id="evidence">
+    <div class="section container">
+      <p class="section-label">THREE LAYERS OF EVIDENCE</p>
+      <div class="section-heading"><h2>One denominator.<br><em>Different questions.</em></h2><p>All shares use the same 11,422 urban centres. The layers overlap; their totals cannot be added or read as successive stages of a funnel.</p></div>
+      <div class="evidence-explorer">
+        <div class="evidence-tabs" role="tablist" aria-label="Evidence layers" aria-orientation="vertical">
+          <button role="tab" aria-selected="true" aria-controls="panel-catalogue" id="tab-catalogue" tabindex="0" data-layer="catalogue"><span class="layer-dot catalogue"></span><span>Catalogue discovery<small>Can metadata identify the city?</small></span></button>
+          <button role="tab" aria-selected="false" aria-controls="panel-static" id="tab-static" tabindex="-1" data-layer="static"><span class="layer-dot static"></span><span>Static GTFS content<small>Can coordinates locate the data?</small></span></button>
+          <button role="tab" aria-selected="false" aria-controls="panel-realtime" id="tab-realtime" tabindex="-1" data-layer="realtime"><span class="layer-dot realtime"></span><span>Realtime interfaces<small>Can a linked endpoint be parsed?</small></span></button>
+        </div>
+        <div class="evidence-panels">
+          <div id="panel-catalogue" role="tabpanel" aria-labelledby="tab-catalogue" tabindex="0"><span class="panel-kicker">CITY IDENTITY IN PUBLIC METADATA</span><h3>A conservative discovery baseline</h3><p>Exact normalized city-name and country matching identifies 438 centres in Mobility Database. A reviewed Transitland case adds one, giving <strong>439 cities</strong>.</p><p>Local-language names, non-Latin scripts, transliterations, aliases, operator names and URL fields supply candidates for review. They do not automatically change the baseline.</p><div class="panel-boundary">This supports city identification in a catalogue. It does not establish that the feed is downloadable, valid or current.</div></div>
+          <div id="panel-static" role="tabpanel" aria-labelledby="tab-static" tabindex="0" hidden><span class="panel-kicker">PARSED CONTENT IN A CITY POLYGON</span><h3>Coordinates reach beyond catalogue names</h3><p>Retrieved GTFS files are deduplicated by content hash. Parsed stop coordinates then connect the content to GHSL urban polygons, identifying <strong>2,883 cities</strong> in downloaded files.</p><p>Including previously retained files gives <strong>2,959 cities</strong>. A single regional or national feed can contain stops in many cities, even when its catalogue metadata does not name them individually.</p><div class="panel-boundary">An inside-polygon stop supports published-content visibility. It does not establish complete or current transport service.</div></div>
+          <div id="panel-realtime" role="tabpanel" aria-labelledby="tab-realtime" tabindex="0" hidden><span class="panel-kicker">MACHINE READABILITY AT ONE OBSERVATION</span><h3>A linked interface can be read</h3><p>The study tests representative GTFS-Realtime endpoints and connects them to static feeds using exact source identifiers. At least one linked endpoint parses successfully for <strong>433 cities</strong> in the downloaded-file scope.</p><p>The broader static-file scope yields <strong>505 cities</strong>. Endpoint counts and city counts remain distinct: one endpoint may link to more than one city.</p><div class="panel-boundary">Successful parsing records a one-time observation. It does not demonstrate continuous uptime, freshness or accuracy.</div></div>
+        </div>
+      </div>
+
+      <div class="results-chart">
+        <div class="chart-heading"><div><h3>Visibility across the fixed urban frame</h3><p>Urban centres and share of 11,422</p></div><div class="scope-controls" role="group" aria-label="Static-file scope"><button type="button" data-scope="network" aria-pressed="true">Downloaded files</button><button type="button" data-scope="all" aria-pressed="false">All retained files</button></div></div>
+        <p id="scope-description" class="scope-description">Main scope: static GTFS files downloaded during the study.</p>
+        <div class="chart-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        <div class="bar-row"><div class="bar-label">Catalogue discovery</div><div class="bar-track"><span class="bar-fill catalogue" style="width:3.8435%"></span></div><div class="bar-value"><strong>439</strong><span>3.84%</span></div></div>
+        <div class="bar-row"><div class="bar-label">Static coordinate evidence</div><div class="bar-track"><span id="static-bar" class="bar-fill static" style="width:25.2408%"></span></div><div class="bar-value"><strong id="static-count">2,883</strong><span id="static-share">25.24%</span></div></div>
+        <div class="bar-row"><div class="bar-label">Parsed realtime evidence</div><div class="bar-track"><span id="realtime-bar" class="bar-fill realtime" style="width:3.7909%"></span></div><div class="bar-value"><strong id="realtime-count">433</strong><span id="realtime-share">3.79%</span></div></div>
+        <p class="chart-note">“All retained” is the union of downloaded and previously retained files. It is an alternative scope, not an additional set to sum. The catalogue baseline stays fixed.</p>
+        <p class="sr-only" id="scope-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="method">
+    <p class="section-label">THE EVIDENCE CHAIN</p>
+    <div class="section-heading"><h2>Follow the content.<br><em>Keep its identity.</em></h2><p>Source records, physical files, unique content, stop locations and cities are different units. The workflow preserves those distinctions.</p></div>
+    <div class="method-flow" aria-label="Static evidence workflow">
+      <article><span class="flow-marker" aria-hidden="true"></span><h3>Source records</h3><p>Discover public feeds and record their acquisition outcomes.</p></article>
+      <article><span class="flow-marker" aria-hidden="true"></span><h3>Unique content</h3><p>Parse GTFS ZIPs and identify duplicate content with SHA-256 hashes.</p></article>
+      <article><span class="flow-marker" aria-hidden="true"></span><h3>Stop coordinates</h3><p>Retain the spatial evidence and make invalid or ambiguous cases explicit.</p></article>
+      <article><span class="flow-marker" aria-hidden="true"></span><h3>Spatial evidence</h3><p>Use polygon containment and coordinate grids for complementary views.</p></article>
+    </div>
+    <div class="explanation-grid">
+      <div><h3>Why static evidence reaches more cities</h3><p>A regional feed can contain stops in several urban centres while its catalogue entry names only an operator or a region. Conversely, several catalogue records can point to identical file content.</p><p>Comparing 439 exact catalogue matches with 2,883 cities located through static content therefore exposes different observation rules. It is not a change in transport provision.</p></div>
+      <div class="feed-illustration" role="img" aria-label="Conceptual example: two catalogue records refer to one unique regional feed, whose coordinates locate stops in three urban centres">
+        <span class="illustration-label">ILLUSTRATIVE RELATIONSHIPS</span><div class="feed-sources"><span>Catalogue record A</span><span>Catalogue record B</span></div><div class="feed-connector" aria-hidden="true"></div><div class="unique-feed">One unique regional feed</div><div class="feed-connector branching" aria-hidden="true"></div><div class="feed-cities"><span>Urban centre A</span><span>Urban centre B</span><span>Urban centre C</span></div>
+      </div>
+    </div>
+    <details class="detail"><summary>How acquisition and content counts differ</summary><div class="detail-body"><p>The acquisition frame contains 6,951 representative source records. Across downloaded and previously retained files, the final usable set contains 5,182 source records and 4,425 unique content hashes. These are counts of records and content, not cities.</p><p>Downloads, authentication barriers, HTTP failures, timeouts, invalid ZIPs and table-parsing failures remain separate outcomes. A successfully retrieved file is not automatically admitted to the final usable-content set.</p></div></details>
+  </section>
+
+  <section class="spatial-section" id="spatial">
+    <div class="section container">
+      <p class="section-label">TWO SPATIAL VIEWS</p>
+      <div class="section-heading"><h2>The same coordinates.<br><em>Two ways to look.</em></h2><p>Urban boundaries answer a city-level question. H3 grids show where coordinates occur without first assigning them to city names.</p></div>
+      <figure class="spatial-figure"><img src="assets/spatial-views.svg" width="1200" height="600" alt="Illustrative shared stop coordinates viewed through GHSL polygon containment and an H3-style hexagonal grid" loading="lazy"><figcaption>Conceptual spatial views. The geometry is illustrative; it does not depict a sampled city or a measured service area.</figcaption></figure>
+      <div class="spatial-copy"><article><span class="small-label">GHSL POLYGON CONTAINMENT</span><h3>Which urban centres contain a stop?</h3><p>At least one parsed stop inside or on a selected urban polygon establishes the city-level indicator. Nearby stops remain a separate boundary-sensitivity result.</p><p class="spatial-key"><strong>2,883</strong> downloaded-file cities<br><strong>2,959</strong> all-retained cities</p></article><article><span class="small-label">H3 COORDINATE AGGREGATION</span><h3>Where do coordinates occur?</h3><p>Finite, in-range coordinates assign cells directly at resolutions 6, 7 and 8. Resolution 7 is the prespecified primary scale.</p><p class="spatial-key"><strong>294,797</strong> occupied cells at resolution 7<br><span>Downloaded-file scope</span></p></article></div>
+      <details class="detail"><summary>Scale sensitivity and coordinate review</summary><div class="detail-body"><div class="table-scroll" tabindex="0" role="region" aria-label="H3 scale sensitivity"><table><caption>Occupied H3 cells by resolution</caption><thead><tr><th scope="col">Resolution</th><th scope="col">Downloaded files</th><th scope="col">All retained files</th></tr></thead><tbody><tr><th scope="row">6</th><td>92,900</td><td>112,644</td></tr><tr><th scope="row">7 · primary</th><td>294,797</td><td>347,111</td></tr><tr><th scope="row">8</th><td>723,203</td><td>829,164</td></tr></tbody></table></div><p>Cell counts change with scale. Occupied cells describe coordinate locations and do not estimate transport service area or population coverage.</p><p>A targeted review retained all 37 flagged source–city relationships across nine content hashes, leaving the headline city counts unchanged. This was a targeted check, not validation of every coordinate. Temporal, modal and coordinate anomalies remain interpretation limits.</p></div></details>
+    </div>
+  </section>
+
+  <section class="section container" id="realtime">
+    <p class="section-label">THE REALTIME OBSERVATION</p>
+    <div class="section-heading"><h2>A readable interface<br><em>at a particular moment.</em></h2><p>A realtime feed must be linked to static content before it supports a city classification. The observation records both successful parses and the limits of what could be read.</p></div>
+    <div class="realtime-layout"><div class="realtime-callout"><span>DOWNLOADED-FILE SCOPE</span><strong>433<small>cities</small></strong><p>At least one representative, exactly linked realtime endpoint parsed successfully.</p><span class="observation-note">One-time check · July 2026</span></div><div class="realtime-table"><h3>Five mutually exclusive city states</h3><p>Downloaded-file scope · Total 11,422</p><table><thead><tr><th scope="col">Observed state</th><th scope="col">Cities</th></tr></thead><tbody><tr><th scope="row">Static content + parsed realtime</th><td>433</td></tr><tr><th scope="row">Static content + accessible, unparsed endpoint</th><td>191</td></tr><tr><th scope="row">Static content + key-required or blocked endpoint</th><td>48</td></tr><tr><th scope="row">Static content; no exact-linked representative endpoint in inventory</th><td>2,211</td></tr><tr><th scope="row">Neither static content nor an exact-linked representative endpoint in inventory</th><td>8,539</td></tr></tbody></table><p class="chart-note">An inventory non-match does not establish that no realtime data exist elsewhere.</p></div></div>
+  </section>
+
+  <section class="scope-section" id="scope"><div class="section container">
+    <p class="section-label">INTERPRETING THE RESULTS</p>
+    <div class="section-heading"><h2>What visibility<br><em>can tell us.</em></h2><p>The study describes the evidence exposed by the evaluated sources and rules. Each result carries a specific interpretation.</p></div>
+    <div class="scope-list"><article><h3>Discovery</h3><p>A catalogue can be confidently linked to a city. File validity and currentness require separate checks.</p></article><article><h3>Geographic content</h3><p>A parsed stop occurs in the selected urban polygon. This does not measure complete service provision, frequency or quality.</p></article><article><h3>Machine readability</h3><p>An interface parsed when tested. Repeated observations would be needed to characterize uptime or stability.</p></article><article><h3>Missing evidence</h3><p>No match under these sources and rules leaves other local data and transport services unobserved, rather than proving their absence.</p></article></div>
+  </div></section>
+
+  <section class="section container resources" id="resources">
+    <p class="section-label">PROJECT MATERIALS</p>
+    <div class="section-heading"><h2>Explore the project.</h2><p>This public repository currently presents the research overview and website. Research code and underlying datasets are not included in this release.</p></div>
+    <div class="resource-links"><a href="https://github.com/scholarhaozheng/OMDV"><span>GITHUB</span><h3>Project repository</h3><p>Research overview, findings and interpretation guide.</p></a><a href="https://github.com/scholarhaozheng/OMDV/blob/main/README.zh-CN.md" lang="zh-CN"><span>中文介绍</span><h3>阅读中文项目说明</h3><p>研究主线、证据层次与结果解释。</p></a></div>
+    <div class="study-record"><span>STUDY TITLE</span><p>Open public-transport data visibility across global urban centres</p><span>Hao Zheng · Research snapshot: July 2026</span></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container"><a class="brand" href="#top">OMDV<span class="brand-slash">/</span></a><p>Open Mobility Data Visibility</p><a href="https://github.com/scholarhaozheng/OMDV">GitHub repository</a></div></footer>
+</body>
+</html>
