@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Open public-transport data visibility across global urban centres</strong></p>
 <p align="center">Hao Zheng</p>
-<p align="center"><a href="https://scholarhaozheng.github.io/OMDV/">Project website</a> · <a href="README.zh-CN.md">中文介绍</a></p>
+<p align="center"><a href="https://scholarhaozheng.github.io/OMDV/">Project website</a></p>
 <p align="center">A layered audit of how public-transport data can be discovered, inspected and geographically linked.</p>
 
 [Overview](#overview) · [Headline findings](#headline-findings) · [Evidence framework](#evidence-framework) · [Spatial checks](#spatial-checks) · [Interpretation](#interpretation) · [Availability](#availability)
