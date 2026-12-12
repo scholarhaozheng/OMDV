@@ -101,20 +101,23 @@ National access points, OpenStreetMap, GBFS, official APIs, Transitous, SEDAC, r
 
 ## Figure provenance
 
-The website's geographic illustration is a newly rendered study result, rather than an image exported from the presentation.
+The website uses three original project illustrations. The world map and banner render the study's city-level static-content result. The spatial-view diagram explains the method with illustrative geometry. None is an image exported from the presentation.
 
 | Public figure | Basis and interpretation |
 | --- | --- |
 | [`hero-world.svg`](assets/hero-world.svg) | All 11,422 fixed urban-centre locations, with the downloaded static-content indicator distinguishing 2,883 positive centres and 8,539 others. Each point is a city, not a GTFS stop. |
-| [`visibility-banner.svg`](assets/visibility-banner.svg) | Project banner. Any geographic inset derives from the same city locations and static-content classification; it introduces no additional result. |
+| [`visibility-banner.svg`](assets/visibility-banner.svg) | Project cover and repository banner. Its geographic inset uses the same city locations and static-content classification as the world map; it introduces no additional result. |
+| [`spatial-views.svg`](assets/spatial-views.svg) | Method illustration using the same synthetic stop coordinates in a schematic city polygon and a planar hexagonal grid. It depicts neither a sampled city nor an observed H3 tessellation, and supplies no additional empirical result. |
 
-The geographic data lineage is:
+The world map and banner share the following geographic data lineage:
 
 - **City classification:** `outputs/tables/v25a_3_4_global_city_analysis_matrix.csv`, field `gtfs_network_snapshot_any_inside_polygon_gtfs_stop_content`.
 - **City display locations:** `outputs/tables/v12_1_urban_centre_point_map_input.csv`, joined one-to-one by `external_city_id`.
 - **Geographic context:** `data/external_lookup/natural_earth/ne_110m_admin_0_countries.zip`, Natural Earth country geometry.
 
-The display uses the complete city frame without sampling. The map projects geographic coordinates for display; point overlap can hide individual marks. Its colours describe the static-content indicator, not all three evidence results or the presence of transport services. Schematics of records, feeds and cities elsewhere on the page explain relationships and do not represent additional observed cases.
+The geographic display uses the complete city frame without sampling. The map projects geographic coordinates for display; point overlap can hide individual marks. Its colours describe the static-content indicator, not all three evidence results or the presence of transport services.
+
+The spatial-view illustration contrasts polygon containment with coordinate aggregation. Its synthetic points, boundary and hexagons are explanatory geometry, not evidence of service coverage. The main empirical city-assignment rule remains strict containment in exactly one GHSL polygon, as defined above. Other schematics of records, feeds and cities on the page likewise explain relationships without representing additional observed cases.
 
 ## Source-artifact reference
 

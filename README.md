@@ -1,3 +1,5 @@
+![Open Mobility Data Visibility: global data visibility audit](docs/assets/visibility-banner.svg)
+
 # Open Mobility Data Visibility (OMDV)
 
 *Open public-transport data visibility across global urban centres*
@@ -32,7 +34,7 @@ Including files retained before the study's downloads gives **2,959** static-con
 
 ![Static GTFS stop-content evidence across the fixed GHSL urban-centre frame](docs/assets/hero-world.svg)
 
-*Each point represents an urban-centre reference location, not an individual stop. Teal marks the 2,883 cities with downloaded static-content evidence; grey marks the 8,539 without that evidence under the study's rule. Point overlap can obscure individual cities. [Map sources and interpretation](docs/research-notes.md#figure-provenance).*
+*Each point represents an urban-centre reference location, not an individual stop. Lime marks the 2,883 cities with downloaded static-content evidence; muted blue marks the 8,539 without that evidence under the study's rule. Point overlap can obscure individual cities. [Map sources and interpretation](docs/research-notes.md#figure-provenance).*
 
 ## How cities receive evidence
 

@@ -30,9 +30,22 @@
   <section class="hero container" id="top" aria-labelledby="study-title">
     <p class="study-meta">Hao Zheng <span aria-hidden="true">·</span> Research snapshot: July 2026</p>
     <h1 id="study-title">Open public-transport data visibility across global urban centres</h1>
-    <p class="lead">Stop coordinates locate published data in <strong>2,883 urban centres</strong>; conservative catalogue matching identifies <strong>439</strong>. How researchers find and link a feed changes which cities enter a global comparison.</p>
-    <p class="hero-context">The study follows public catalogue records into General Transit Feed Specification (GTFS) files and their linked realtime interfaces, using the same 11,422 urban centres throughout.</p>
-    <a class="text-link" href="#findings">Read the findings</a>
+    <div class="cover-layout">
+      <div class="cover-copy">
+        <p class="lead">Stop coordinates locate published data in <strong>2,883 urban centres</strong>; conservative catalogue matching identifies <strong>439</strong>. How researchers find and link a feed changes which cities enter a global comparison.</p>
+        <p class="hero-context">The study follows public catalogue records into General Transit Feed Specification (GTFS) files and their linked realtime interfaces, using the same 11,422 urban centres throughout.</p>
+        <a class="text-link" href="#findings">Read the findings</a>
+      </div>
+      <figure class="cover-figure" id="cover-map">
+        <a href="assets/hero-world.svg" target="_blank" rel="noopener" aria-label="Open the global static-evidence map at full size in a new tab">
+          <img src="assets/hero-world.svg" width="1000" height="570" alt="The 11,422 GHSL urban-centre locations, with 2,883 centres supported by downloaded static GTFS stop content highlighted in lime." fetchpriority="high">
+        </a>
+        <figcaption>
+          <span class="cover-legend"><span><i class="cover-key positive" aria-hidden="true"></i>2,883 with static evidence</span><span><i class="cover-key other" aria-hidden="true"></i>8,539 other centres</span></span>
+          Each point marks an urban centre, not an individual stop. This map shows downloaded static content; it does not measure transport service coverage. <a href="assets/hero-world.svg" target="_blank" rel="noopener">Open full-size map</a>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="findings container" id="findings" aria-labelledby="findings-title">
@@ -78,25 +91,10 @@
         <figcaption>Illustration of the relationships: two records can lead to one file, whose stops fall in several urban centres. This is a schematic, not an observed feed.</figcaption>
       </figure>
     </div>
-  </section>
-
-  <section class="map-section" id="map" aria-labelledby="map-title">
-    <div class="container">
-      <div class="section-intro">
-        <h2 id="map-title">Where downloaded stop coordinates establish city-level evidence</h2>
-        <p>The coordinate-based result spans multiple regions but remains geographically uneven. The map shows the static-content measure only: 2,883 of the 11,422 urban centres meet the study's spatial rule.</p>
-      </div>
-      <figure class="world-figure">
-        <div class="map-legend" aria-label="Map legend">
-          <span><i class="map-key positive" aria-hidden="true"></i>2,883 with static evidence</span>
-          <span><i class="map-key other" aria-hidden="true"></i>8,539 without static evidence in this scope</span>
-        </div>
-        <a class="map-link" href="assets/hero-world.svg" target="_blank" rel="noopener" aria-label="Open the static-evidence map at full size in a new tab">
-          <img src="assets/hero-world.svg" width="1200" height="510" alt="World map of the 11,422 GHSL urban centres, highlighting the 2,883 with static GTFS stop evidence in downloaded files." loading="lazy">
-        </a>
-        <figcaption>Each point is an urban-centre reference location, not an individual stop. A coloured point indicates at least one accepted stop within that centre's polygon. Grey points do not establish an absence of transport services or data elsewhere. <a href="assets/hero-world.svg" target="_blank" rel="noopener">Open full-size map</a></figcaption>
-      </figure>
-      <p class="map-interpretation">For a global transport comparison, this distribution is part of the sampling problem. Cities represented by the evaluated feeds are an observed data sample; they cannot be assumed to represent all urban transport systems.</p>
+    <div class="geography-note" id="map">
+      <h3>Geographic distribution of static evidence</h3>
+      <p>The <a href="#cover-map">map above</a> shows the static-content result: 2,883 of the 11,422 urban centres meet the study's spatial rule. The result spans multiple regions but remains geographically uneven. A centre without this evidence may still have transport services or data elsewhere.</p>
+      <p>For a global transport comparison, this distribution is part of the sampling problem. Cities represented by the evaluated feeds are an observed data sample; they cannot be assumed to represent all urban transport systems.</p>
     </div>
   </section>
 
@@ -149,6 +147,10 @@
           <p class="table-note">All shares use 11,422 centres. The conservative catalogue baseline remains 439; it is independent of these file-scope alternatives.</p>
         </div>
       </div>
+      <figure class="spatial-figure">
+        <a href="assets/spatial-views.svg" target="_blank" rel="noopener" aria-label="Open the spatial-view illustration at full size in a new tab"><img src="assets/spatial-views.svg" width="1000" height="500" alt="Illustrative GHSL polygon and H3 grid views of the same stop coordinates. The diagram explains two spatial representations and is not an observed study result." loading="lazy"></a>
+        <figcaption>The same coordinates support a city-polygon view and a grid view. This original schematic illustrates their different units; it is not an empirical H3 map or a validation of city assignments. The strict-interior assignment rule above governs the reported city counts. <a href="assets/spatial-views.svg" target="_blank" rel="noopener">Open full-size illustration</a></figcaption>
+      </figure>
       <details class="method-detail">
         <summary>Name matching and spatial sensitivity</summary>
         <div class="detail-content">
