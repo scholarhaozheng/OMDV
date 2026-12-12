@@ -32,17 +32,19 @@
     <h1 id="study-title">Open public-transport data visibility across global urban centres</h1>
     <div class="cover-layout">
       <div class="cover-copy">
-        <p class="lead">Stop coordinates locate published data in <strong>2,883 urban centres</strong>; conservative catalogue matching identifies <strong>439</strong>. How researchers find and link a feed changes which cities enter a global comparison.</p>
-        <p class="hero-context">The study follows public catalogue records into General Transit Feed Specification (GTFS) files and their linked realtime interfaces, using the same 11,422 urban centres throughout.</p>
-        <a class="text-link" href="#findings">Read the findings</a>
+        <p class="lead">Downloaded GTFS stop coordinates locate data in <strong>2,883 urban centres</strong>; conservative catalogue matching identifies <strong>439</strong>, within the same frame of <strong>11,422 centres</strong>.</p>
+        <div class="cover-context">
+          <p class="hero-context">OMDV compares catalogue names with stop locations in General Transit Feed Specification (GTFS) files, then checks realtime interfaces linked to the static sources.</p>
+          <a class="text-link" href="#findings">Read the findings</a>
+        </div>
       </div>
       <figure class="cover-figure" id="cover-map">
         <a href="assets/hero-world.svg" target="_blank" rel="noopener" aria-label="Open the global static-evidence map at full size in a new tab">
           <img src="assets/hero-world.svg" width="1000" height="570" alt="The 11,422 GHSL urban-centre locations, with 2,883 centres supported by downloaded static GTFS stop content highlighted in lime." fetchpriority="high">
         </a>
         <figcaption>
-          <span class="cover-legend"><span><i class="cover-key positive" aria-hidden="true"></i>2,883 with static evidence</span><span><i class="cover-key other" aria-hidden="true"></i>8,539 other centres</span></span>
-          Each point marks an urban centre, not an individual stop. This map shows downloaded static content; it does not measure transport service coverage. <a href="assets/hero-world.svg" target="_blank" rel="noopener">Open full-size map</a>
+          <span class="cover-legend"><span><i class="cover-key positive" aria-hidden="true"></i>Static stop evidence</span><span><i class="cover-key other" aria-hidden="true"></i>No static evidence in this scope</span></span>
+          Each point marks an urban-centre location, coloured by downloaded static GTFS stop content. <a href="assets/hero-world.svg" target="_blank" rel="noopener">Open full-size map</a>
         </figcaption>
       </figure>
     </div>
@@ -51,36 +53,34 @@
   <section class="findings container" id="findings" aria-labelledby="findings-title">
     <div class="section-intro">
       <h2 id="findings-title">Catalogue matching and file inspection identify different city sets</h2>
-      <p>All percentages below use the fixed frame of <strong>11,422 urban centres</strong> from the Global Human Settlement Layer (GHSL). Static and realtime results use files downloaded during the study.</p>
+      <p>The study uses a fixed frame of <strong>11,422 urban centres</strong> from the Global Human Settlement Layer (GHSL). Static and realtime results use files downloaded during the study.</p>
     </div>
     <div class="evidence-comparison">
       <article class="catalogue-result">
         <h3>City identity in catalogue metadata</h3>
         <p class="result-number">439 <span>cities · 3.84%</span></p>
         <p>Exact normalized city-name and country matching in Mobility Database identifies 438 centres. One reviewed Transitland case, Hakodate, brings the baseline to 439.</p>
-        <p class="evidence-meaning">Evidence of a discoverable city identity.</p>
       </article>
       <article class="content-result">
         <h3>Stop coordinates in downloaded files</h3>
         <p class="result-number">2,883 <span>cities · 25.24%</span></p>
-        <p>After files are retrieved and identical content is deduplicated, parsed stop coordinates establish which urban-centre polygons contain published data.</p>
-        <p class="evidence-meaning">Evidence from the content of a static GTFS file.</p>
+        <p>Parsed stop coordinates from deduplicated GTFS files are assigned to urban-centre polygons. A centre counts when it contains at least one accepted stop.</p>
         <div class="realtime-subset">
           <h4>Within these 2,883 cities</h4>
           <p><strong>433</strong> also have an exactly linked realtime endpoint that parsed successfully at the study check <span>(3.79% of all 11,422 centres).</span></p>
         </div>
       </article>
     </div>
-    <p class="relationship-note"><strong>How to read the counts:</strong> 439 and 2,883 apply separate matching rules; the catalogue group is not defined as a subset of the coordinate group. The 433 realtime cities are included in the 2,883 static cities. These totals cannot be added.</p>
+    <p class="relationship-note">The catalogue group is not defined as a subset of the static group. Realtime cities are included in the static group; the three totals cannot be added.</p>
   </section>
 
   <section class="section container" id="explanation" aria-labelledby="explanation-title">
     <h2 id="explanation-title">A feed can contain cities its catalogue record never names</h2>
     <div class="explanation-layout">
       <div class="prose">
-        <p>A regional or national feed may list an operator or a broad geographic area in its metadata. Its timetable files can still contain stops in many urban centres. Reading those coordinates therefore answers a different question from looking for an exact city name in a catalogue.</p>
-        <p>The reverse complication also matters: several catalogue records can point to identical files. Counting records would count that content more than once. The study keeps source identities, file hashes and cities separate, parsing each unique content hash once while preserving its source links.</p>
-        <p>This explains why a catalogue total and a coordinate-based total can differ substantially. The numerical gap is not a count of newly discovered cities: that would require comparing membership in the two groups.</p>
+        <p>A regional or national feed may name an operator or a broad area in its metadata while its files contain stops in many urban centres.</p>
+        <p>Several catalogue records can also point to identical files. Files with the same SHA-256 hash are parsed once, with their source links preserved.</p>
+        <p>The difference between the two city totals cannot be interpreted as newly discovered cities without comparing city membership.</p>
       </div>
       <figure class="feed-figure">
         <div class="feed-records"><span>Catalogue record A</span><span>Catalogue record B</span></div>
@@ -88,25 +88,24 @@
         <div class="feed-file">One unique GTFS file<span>Identical content, preserved source links</span></div>
         <svg class="feed-connectors" viewBox="0 0 400 44" aria-hidden="true"><path d="M200 0V20M66 44V20H334V44M200 20V44"/></svg>
         <div class="feed-cities"><span>City A</span><span>City B</span><span>City C</span></div>
-        <figcaption>Illustration of the relationships: two records can lead to one file, whose stops fall in several urban centres. This is a schematic, not an observed feed.</figcaption>
+        <figcaption>Schematic example: two catalogue records link to one GTFS file containing stops in several urban centres.</figcaption>
       </figure>
     </div>
     <div class="geography-note" id="map">
       <h3>Geographic distribution of static evidence</h3>
-      <p>The <a href="#cover-map">map above</a> shows the static-content result: 2,883 of the 11,422 urban centres meet the study's spatial rule. The result spans multiple regions but remains geographically uneven. A centre without this evidence may still have transport services or data elsewhere.</p>
-      <p>For a global transport comparison, this distribution is part of the sampling problem. Cities represented by the evaluated feeds are an observed data sample; they cannot be assumed to represent all urban transport systems.</p>
+      <p>The <a href="#cover-map">map above</a> shows an uneven distribution of static GTFS evidence. Cities represented by these files cannot be assumed to represent all urban transport systems.</p>
     </div>
   </section>
 
   <section class="section container" id="realtime" aria-labelledby="realtime-title">
     <div class="section-intro">
-      <h2 id="realtime-title">Realtime evidence requires a link back to static content</h2>
-      <p>A successful endpoint response can be assigned to a city only when an exact static-source identifier links that endpoint to parsed content in the city. The study checks representative GTFS-Realtime endpoints once.</p>
+      <h2 id="realtime-title">Linking realtime endpoints to cities</h2>
+      <p>A realtime endpoint is assigned to a city only through an exact static-source identifier linking it to parsed static content in that city. Representative endpoints were checked once.</p>
     </div>
     <div class="realtime-layout">
       <div class="prose">
-        <p><strong>433 of the 2,883 static-evidence cities</strong> have at least one linked endpoint that parses successfully. Other cities have accessible responses that do not parse, key-required or blocked endpoints, or no endpoint recorded through the required link.</p>
-        <p>The observation establishes that a linked interface was machine-readable when tested. Continuous uptime, message freshness and rider-facing accuracy require different measurements.</p>
+        <p>Of the <strong>2,883 cities with static evidence, 433 (15.02%)</strong> have an exactly linked realtime endpoint that parsed successfully.</p>
+        <p>Successful parsing records readability at the time of the check. It does not measure continuous uptime, message freshness or rider-facing accuracy.</p>
       </div>
       <table class="realtime-table">
         <caption>City states in the downloaded-file scope</caption>
@@ -126,16 +125,16 @@
 
   <section class="methods-section" id="methods" aria-labelledby="methods-title">
     <div class="container">
-      <h2 id="methods-title">The matching rules and file scope define the result</h2>
+      <h2 id="methods-title">Matching rules and file scope</h2>
       <div class="methods-layout">
         <div class="prose">
           <h3>City assignment</h3>
           <p>GHSL urban centres are statistical settlement polygons, not administrative city boundaries or transit service areas. A valid parsed stop is assigned only when it lies <strong>strictly within exactly one</strong> selected polygon. Boundary points and ambiguous multiple matches are excluded from this assignment.</p>
-          <p>At least one accepted stop establishes the city-level static indicator. A source's links to cities are retained after content is deduplicated by SHA-256 hash, so a realtime endpoint can be traced through the same source identity.</p>
+          <p>Source-to-city links are preserved through content deduplication so that realtime endpoints can be matched through the same source identity.</p>
         </div>
         <div class="scope-comparison">
           <h3>Downloaded and all-retained files</h3>
-          <p>The main results use files downloaded during the study. A sensitivity analysis also includes previously retained files. This broader scope contains the main scope.</p>
+          <p>The main scope contains files downloaded during the study. The all-retained scope also includes previously retained files and is evaluated separately.</p>
           <table>
             <caption>City counts under the two file scopes</caption>
             <thead><tr><th scope="col">Evidence</th><th scope="col">Downloaded</th><th scope="col">All retained</th></tr></thead>
@@ -144,12 +143,13 @@
               <tr><th scope="row">Parsed realtime</th><td>433<span class="cell-share">3.79%</span></td><td>505<span class="cell-share">4.42%</span></td></tr>
             </tbody>
           </table>
-          <p class="table-note">All shares use 11,422 centres. The conservative catalogue baseline remains 439; it is independent of these file-scope alternatives.</p>
+          <p class="table-note">Shares use all 11,422 centres. The conservative catalogue baseline remains 439 under both file scopes.</p>
         </div>
       </div>
       <figure class="spatial-figure">
-        <a href="assets/spatial-views.svg" target="_blank" rel="noopener" aria-label="Open the spatial-view illustration at full size in a new tab"><img src="assets/spatial-views.svg" width="1000" height="500" alt="Illustrative GHSL polygon and H3 grid views of the same stop coordinates. The diagram explains two spatial representations and is not an observed study result." loading="lazy"></a>
-        <figcaption>The same coordinates support a city-polygon view and a grid view. This original schematic illustrates their different units; it is not an empirical H3 map or a validation of city assignments. The strict-interior assignment rule above governs the reported city counts. <a href="assets/spatial-views.svg" target="_blank" rel="noopener">Open full-size illustration</a></figcaption>
+        <div class="figure-toolbar"><h3>City polygons and coordinate grids</h3><a href="assets/spatial-views.svg" target="_blank" rel="noopener">View full-size illustration</a></div>
+        <a href="assets/spatial-views.svg" target="_blank" rel="noopener" aria-label="Open the spatial-view illustration at full size in a new tab"><img src="assets/spatial-views.svg" width="1000" height="500" alt="Schematic comparison of city-polygon and grid units for the same stop coordinates." loading="lazy"></a>
+        <figcaption>Illustrative stop coordinates shown against a city polygon and a hexagonal grid. Reported city counts use the strict-interior polygon rule.</figcaption>
       </figure>
       <details class="method-detail">
         <summary>Name matching and spatial sensitivity</summary>
@@ -160,8 +160,8 @@
           </div>
           <div>
             <h3>Coordinate and boundary checks</h3>
-            <p>The same frozen stop coordinates are also assigned directly to H3 hexagonal grids at resolutions 6, 7 and 8; resolution 7 was selected in advance as the primary scale. This is a separate spatial view, not a validation of GHSL city assignments. Boundary-distance analysis examines proximity separately.</p>
-            <p>A targeted review retained 37 flagged spatial relationships across nine content hashes, leaving the headline counts unchanged. It does not certify every coordinate or confirm current service operation.</p>
+            <p>The frozen stop coordinates are also assigned directly to H3 hexagonal grids at resolutions 6, 7 and 8; resolution 7 was selected in advance as the primary scale. This is a separate spatial view, not a validation of GHSL city assignments. Separate distance checks examine nearby stops outside the main city assignment.</p>
+            <p>A targeted review retained all 37 flagged spatial relationships across nine content hashes, leaving the headline counts unchanged. The review was limited to those flagged cases.</p>
           </div>
         </div>
       </details>
@@ -169,14 +169,14 @@
   </section>
 
   <section class="section container closing" id="interpretation" aria-labelledby="interpretation-title">
-    <h2 id="interpretation-title">Data visibility belongs in the methods of a global comparison</h2>
+    <h2 id="interpretation-title">Implications for cross-city research</h2>
     <div class="closing-copy">
-      <p>Studies that begin with a catalogue search and studies that parse source files can assemble different city samples. Reporting the source inventory, identity-matching rule, file scope and spatial assignment makes that sample interpretable.</p>
-      <p>OMDV measures evidence available through the evaluated sources in a fixed July 2026 snapshot. The results describe discoverability, published coordinates and one-time interface readability. They do not measure transport provision, service completeness or quality.</p>
+      <p>Cross-city comparisons should report the catalogues searched, matching rules, files included and spatial assignment used to select cities. These choices determine which transport systems enter the comparison.</p>
+      <p>OMDV measures data visibility in a fixed July 2026 snapshot. These observations do not measure transport provision, service completeness or quality. A missing match does not establish an absence of transport services or data elsewhere.</p>
     </div>
     <div class="materials" id="materials">
       <h3>Project materials</h3>
-      <p>This release contains the English project overview, result definitions and website. Research code, datasets, source archives and manuscript files are not included.</p>
+      <p>The repository contains the project overview, research notes and website. Research code, datasets, feed archives and manuscript files are not included.</p>
       <div class="material-links">
         <a href="https://github.com/scholarhaozheng/OMDV">Repository and overview</a>
         <a href="https://github.com/scholarhaozheng/OMDV/blob/main/docs/research-notes.md">Methods, result definitions and provenance</a>
